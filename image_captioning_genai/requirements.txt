@@ -1,0 +1,22 @@
+# Derived from the imports actually present in this folder, not from memory:
+#   gradio        image_captioning_app.py, hello.py
+#   numpy         image_captioning_app.py
+#   Pillow        image_cap.py, image_captioning_app.py, automate_url_captioner.py
+#   transformers  all three captioning scripts
+#   requests      image_cap.py, automate_url_captioner.py
+#   beautifulsoup4 automate_url_captioner.py
+#   torch         not imported directly, but transformers needs a backend for
+#                 BlipForConditionalGeneration.generate()
+#
+# Deliberately UNPINNED. The Skills Network lab environment's versions were never
+# captured, so any pin here would be a guess presented as a fact. Pin these once
+# you have run the folder locally and know what actually works -- see the
+# 2026-08-21 anthropic incident for why a guessed version is worse than none.
+
+gradio
+numpy
+Pillow
+transformers
+torch
+requests
+beautifulsoup4
