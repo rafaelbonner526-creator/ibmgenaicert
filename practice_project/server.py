@@ -3,7 +3,7 @@
     localhost:5000.
 '''
 # Import Flask, render_template, request from the flask pramework package : 
-from flask import Flask, import request, import render_template
+from flask import Flask, request, render_template
 
 # Import the sentiment_analyzer function from the package created: 
 from SentimentAnalysis.sentiment_analysis import sentiment_analyzer

@@ -1,0 +1,80 @@
+# IBM Generative AI Engineering
+
+Coursework and projects from the IBM Generative AI Engineering certification track
+(IBM Skills Network). Each folder is a self-contained application.
+
+| Folder | What it is | Stack |
+|---|---|---|
+| [`final_project/`](final_project) | Emotion detection web app. Submits text to a Watson NLP endpoint, returns five emotion scores and the dominant one. | Flask, Watson NLP |
+| [`practice_project/`](practice_project) | Sentiment analysis web app. Same shape, BERT multilingual sentiment model, returns label and score. | Flask, Watson NLP |
+| [`image_captioning_genai/`](image_captioning_genai) | Image captioning with BLIP. Three variants: a local-file script, a Gradio web app, and a scraper that captions every usable image on a page. | Gradio, HuggingFace `transformers`, BLIP |
+
+---
+
+## final_project — Emotion Detection
+
+`EmotionDetection/emotion_detection.py` calls the Watson NLP
+`emotion_aggregated-workflow_lang_en_stock` model and returns anger, disgust,
+fear, joy, sadness, plus the dominant emotion via `max(emotions, key=emotions.get)`.
+
+Blank or malformed input returns a dict of `None` values rather than raising, and
+`server.py` turns that into a user-facing "Invalid text!" message instead of a 500.
+`test_emotion_detection.py` covers all five emotions, one assertion each.
+
+```bash
+cd final_project && python server.py     # http://localhost:5000
+```
+
+## practice_project — Sentiment Analysis
+
+Same architecture against `sentiment_aggregated-bert-workflow_lang_multi_stock`,
+returning a label and a confidence score. `test_sentiment_analysis.py` checks the
+positive, negative and neutral cases.
+
+```bash
+cd practice_project && python server.py
+```
+
+## image_captioning_genai — BLIP Captioning
+
+Runs `Salesforce/blip-image-captioning-base` locally through `transformers`. No
+API key required; the model downloads on first run.
+
+| File | Purpose |
+|---|---|
+| `image_cap.py` | Caption a single local image. The minimal version. |
+| `image_captioning_app.py` | Gradio web UI, upload an image and get a caption. |
+| `automate_url_captioner.py` | Scrape a page and caption every usable image, writing results to `captions.txt`. |
+| `hello.py` | Gradio warm-up exercise. |
+
+`automate_url_captioner.py` is the substantial one. Beyond fetching and captioning
+it handles the parts real pages break on: falls back through `src` → `data-src` →
+`srcset`, resolves protocol-relative and root-relative URLs, skips SVGs and images
+under 200 total pixels, and catches `OSError` separately so a file PIL cannot
+decode is skipped rather than killing the run.
+
+```bash
+cd image_captioning_genai
+pip install -r requirements.txt
+python image_captioning_app.py     # Gradio UI
+python automate_url_captioner.py   # writes captions.txt
+```
+
+---
+
+## Notes
+
+All four course-page files in this repo arrived with collapsed newlines from
+copy-paste and were repaired on 2026-08-25: `image_captioning_app.py`,
+`practice_project/server.py`, and both test files. Three were `SyntaxError`s.
+The fourth was quieter: every assertion in `test_sentiment_analysis.py` checked
+`result_1`, so once it parsed it would have asserted that one positive result was
+simultaneously positive, negative and neutral. Every file now compiles.
+
+`requirements.txt` in `image_captioning_genai/` is intentionally unpinned. The lab
+environment's exact versions were never captured, and a guessed pin is worse than
+no pin.
+
+The Watson endpoints used by the two Flask apps are the Skills Network hosted
+sandbox and need no credentials, which is why nothing here reads an API key. Any
+future lab that does should use a `.env` file, already covered by `.gitignore`.
