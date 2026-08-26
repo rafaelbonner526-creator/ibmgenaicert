@@ -1,6 +1,24 @@
+# --- environments / caches ---
 .theia/
 venv/
 env/
 __pycache__/
 *.pyc
+
+# --- secrets: this repo is PUBLIC ---
+# Later labs (watsonx, LangChain, HuggingFace) need real API keys. Keep them in
+# .env and never inline them in a .py file.
 .env
+.env.*
+!.env.example
+
+# --- IBM Skills Network starter repos ---
+# Each lab hands you a starter repo to clone. Cloning it INSIDE the project makes
+# git record a GITLINK (mode 160000) instead of the files, so the push looks fine
+# and the directory clones EMPTY for everyone else. That already happened twice
+# here: commit 31056d6 cleaned one up, and practice_project/zzrjt-... was still a
+# dead gitlink until 2026-08-25. If you need the starter, clone it OUTSIDE the
+# repo, or `rm -rf <starter>/.git` before adding it.
+oaqjp-final-project-emb-ai/
+zzrjt-practice-project-emb-ai/
+*-emb-ai/
