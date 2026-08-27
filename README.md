@@ -8,6 +8,7 @@ Coursework and projects from the IBM Generative AI Engineering certification tra
 | [`final_project/`](final_project) | Emotion detection web app. Submits text to a Watson NLP endpoint, returns five emotion scores and the dominant one. | Flask, Watson NLP |
 | [`practice_project/`](practice_project) | Sentiment analysis web app. Same shape, BERT multilingual sentiment model, returns label and score. | Flask, Watson NLP |
 | [`image_captioning_genai/`](image_captioning_genai) | Image captioning with BLIP. Three variants: a local-file script, a Gradio web app, and a scraper that captions every usable image on a page. | Gradio, HuggingFace `transformers`, BLIP |
+| [`chatbot_transformers/`](chatbot_transformers) | Two terminal chatbots. One seq2seq (BlenderBot), one instruction-tuned causal LM (SmolLM2) with a rolling message history. | HuggingFace `transformers`, PyTorch |
 
 ---
 
@@ -62,6 +63,28 @@ python automate_url_captioner.py   # writes captions.txt
 
 ---
 
+## chatbot_transformers — Terminal Chatbots
+
+Two approaches to the same problem, both running locally with no API key. Models
+download on first run and cache.
+
+| File | Model | Approach |
+|---|---|---|
+| `chatbot.py` | `facebook/blenderbot-400M-distill` | Seq2seq. History is joined into a single text prompt, trimmed to the last 6 lines. |
+| `chatbot_llm.py` | `HuggingFaceTB/SmolLM2-360M-Instruct` | Causal LM. Structured `messages` list with roles, rendered via `apply_chat_template`. |
+
+The contrast is the point: the seq2seq version hand-builds a prompt string, while
+the instruction-tuned version hands the model a role-tagged conversation and lets
+the tokenizer's chat template format it.
+
+```bash
+cd chatbot_transformers
+pip install -r requirements.txt
+python chatbot.py       # or: python chatbot_llm.py
+```
+
+Type `exit` to quit either one.
+
 ## Notes
 
 All four course-page files in this repo arrived with collapsed newlines from
@@ -70,6 +93,12 @@ copy-paste and were repaired on 2026-08-25: `image_captioning_app.py`,
 The fourth was quieter: every assertion in `test_sentiment_analysis.py` checked
 `result_1`, so once it parsed it would have asserted that one positive result was
 simultaneously positive, negative and neutral. Every file now compiles.
+
+`chatbot_transformers/` needed the same treatment on 2026-08-26: `chatbot.py` did
+not parse (`prompt` had dedented out of the loop) and read `conversation_history`
+before it was ever assigned. `chatbot_llm.py` compiled fine but re-prepended the
+system message on every turn, so it accumulated one copy per exchange and
+gradually crowded the real conversation out of the context window.
 
 `requirements.txt` in `image_captioning_genai/` is intentionally unpinned. The lab
 environment's exact versions were never captured, and a guessed pin is worse than

@@ -1,0 +1,17 @@
+# Derived from the imports actually present in this folder, not from memory:
+#   transformers  both scripts (AutoTokenizer, AutoModelForSeq2SeqLM/CausalLM)
+#   torch         chatbot_llm.py imports it directly for torch.float32 and
+#                 torch.inference_mode(); transformers also needs a backend
+#                 for .generate()
+#   warnings      stdlib, no install needed
+#
+# Deliberately UNPINNED. The Skills Network lab environment's versions were never
+# captured, so any pin here would be a guess presented as a fact.
+#
+# Models download on first run and are cached locally:
+#   facebook/blenderbot-400M-distill    (chatbot.py, seq2seq)
+#   HuggingFaceTB/SmolLM2-360M-Instruct (chatbot_llm.py, causal LM)
+# No API key or HuggingFace token required; both are public checkpoints.
+
+transformers
+torch
