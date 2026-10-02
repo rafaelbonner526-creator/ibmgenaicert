@@ -9,6 +9,7 @@ Coursework and projects from the IBM Generative AI Engineering certification tra
 | [`practice_project/`](practice_project) | Sentiment analysis web app. Same shape, BERT multilingual sentiment model, returns label and score. | Flask, Watson NLP |
 | [`image_captioning_genai/`](image_captioning_genai) | Image captioning with BLIP. Three variants: a local-file script, a Gradio web app, and a scraper that captions every usable image on a page. | Gradio, HuggingFace `transformers`, BLIP |
 | [`chatbot_transformers/`](chatbot_transformers) | Two terminal chatbots. One seq2seq (BlenderBot), one instruction-tuned causal LM (SmolLM2) with a rolling message history. | HuggingFace `transformers`, PyTorch |
+| [`data_analysis_python/`](data_analysis_python) | Data Analysis with Python final assignment. King County house sales: cleaning, exploratory analysis, and regression models predicting price. | pandas, seaborn, scikit-learn |
 
 ---
 
@@ -84,6 +85,29 @@ python chatbot.py       # or: python chatbot_llm.py
 ```
 
 Type `exit` to quit either one.
+
+---
+
+## data_analysis_python: King County House Sales
+
+`House_Sales_in_King_Count_USA.ipynb` is the final assignment for the Data
+Analysis with Python module: price prediction for homes sold in King County, WA
+(21,613 sales). It works through ten questions, from cleaning to model evaluation.
+
+| Step | Result |
+|---|---|
+| Cleaning | Replaced 13 missing `bedrooms` and 10 missing `bathrooms` values with the column mean |
+| Exploration | Floor counts, a waterfront vs price boxplot, a `sqft_above` vs price regression plot |
+| Linear regression, `sqft_living` alone | R² 0.493 |
+| Linear regression, 11 features | R² 0.658 |
+| Pipeline: scale, degree 2 polynomial, linear regression | R² 0.751 |
+| Ridge (alpha 0.1), 85/15 train/test split | Test R² 0.648 |
+| Ridge after a degree 2 polynomial transform | Test R² 0.700 |
+
+The notebook was written for the Skills Network JupyterLite kernel (Pyodide), so
+its setup cells use `piplite` and `pyodide.http.pyfetch` to install seaborn and
+download the CSV. To run it in regular Jupyter, replace those cells with a
+`pip install` and `pd.read_csv` on the dataset URL in the notebook.
 
 ## Notes
 
