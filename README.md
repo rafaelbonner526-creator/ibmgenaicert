@@ -10,6 +10,7 @@ Coursework and projects from the IBM Generative AI Engineering certification tra
 | [`image_captioning_genai/`](image_captioning_genai) | Image captioning with BLIP. Three variants: a local-file script, a Gradio web app, and a scraper that captions every usable image on a page. | Gradio, HuggingFace `transformers`, BLIP |
 | [`chatbot_transformers/`](chatbot_transformers) | Two terminal chatbots. One seq2seq (BlenderBot), one instruction-tuned causal LM (SmolLM2) with a rolling message history. | HuggingFace `transformers`, PyTorch |
 | [`data_analysis_python/`](data_analysis_python) | Data Analysis with Python final assignment. King County house sales: cleaning, exploratory analysis, and regression models predicting price. | pandas, seaborn, scikit-learn |
+| [`machine_learning_python/`](machine_learning_python) | Machine Learning with Python final project. Predicts whether it rains today in the Melbourne area from Australian weather data, comparing a random forest with logistic regression. | pandas, scikit-learn, seaborn |
 
 ---
 
@@ -108,6 +109,29 @@ The notebook was written for the Skills Network JupyterLite kernel (Pyodide), so
 its setup cells use `piplite` and `pyodide.http.pyfetch` to install seaborn and
 download the CSV. To run it in regular Jupyter, replace those cells with a
 `pip install` and `pd.read_csv` on the dataset URL in the notebook.
+
+## machine_learning_python: Rainfall Prediction (Australia)
+
+`FinalProject_AUSWeather.ipynb` is the final project for the Machine Learning
+with Python module. It uses Bureau of Meteorology observations (145,460 rows) to
+predict whether it rains today in the Melbourne area.
+
+| Step | Result |
+|---|---|
+| Cleaning | Dropped rows with any missing value, 56,420 left |
+| Leakage fix | Renamed `RainToday`/`RainTomorrow` to `RainYesterday`/`RainToday`, so every feature is known before the prediction day |
+| Scope | Melbourne, Melbourne Airport and Watsonia only (within 18 km), 7,557 rows |
+| Feature engineering | `Date` replaced with a `Season` category |
+| Class balance | 5,766 No vs 1,791 Yes (rain on about 24% of days), so always guessing "No" scores 76% |
+| Random forest, grid search over 12 settings, stratified 5-fold CV | CV accuracy 0.85, test accuracy 0.84, recall on rain days 0.51 |
+| Logistic regression, same pipeline, liblinear, L1/L2, class weights | Test accuracy 0.83, recall on rain days 0.51 |
+
+Both models clear the 76% baseline but catch only about half of rainy days, which
+is the real finding: accuracy flatters a model on imbalanced data.
+
+Preprocessing is one `ColumnTransformer` (scaling for numeric columns, one-hot for
+categoricals) inside a `Pipeline`, so cross-validation refits the scaler and
+encoder on each training fold and nothing leaks from validation folds.
 
 ## Notes
 
